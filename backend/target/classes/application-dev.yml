@@ -1,0 +1,33 @@
+# 开发环境配置
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5432/requirement_dev
+    username: dev
+    password: dev123
+  
+  jpa:
+    show-sql: true
+    hibernate:
+      ddl-auto: update
+  
+  data:
+    elasticsearch:
+      cluster-name: elasticsearch
+      cluster-nodes: localhost:9200
+
+# 开发环境日志
+logging:
+  level:
+    root: INFO
+    com.requirement.platform: DEBUG
+    org.springframework.web: DEBUG
+    org.hibernate.SQL: DEBUG
+    org.hibernate.type.descriptor.sql.BasicBinder: TRACE
+
+# 开发环境特性
+server:
+  error:
+    include-message: always
+    include-binding-errors: always
+    include-stacktrace: on_param
+    include-exception: true
